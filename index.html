@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feria de la Lectura | Hansel y Gretel – Selección de Roles</title>
+  <style>
+    :root{
+      --bg:#0b1020;        /* deep night */
+      --panel:#111827;     /* gray-900 */
+      --card:#0f172a;      /* slate-900 */
+      --muted:#9ca3af;     /* gray-400 */
+      --text:#e5e7eb;      /* gray-200 */
+      --accent:#fb7185;    /* rose-400 */
+      --accent-2:#60a5fa;  /* blue-400 */
+      --accent-3:#fbbf24;  /* amber-400 */
+      --mint:#34d399;      /* mint */
+      --shadow: 0 10px 25px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:radial-gradient(900px 500px at -10% 10%, #1b2241 0%, transparent 55%), radial-gradient(900px 600px at 110% -10%, #2a1d35 0%, transparent 55%), var(--bg); color:var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";}
+    header{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.85);backdrop-filter:blur(8px);border-bottom:1px solid #1f2937}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    h1{margin:10px 0 6px;font-size:28px;letter-spacing:.3px}
+    .subtitle{color:var(--muted);font-size:14px}
+
+    /* Candy house banner */
+    .banner{display:flex;align-items:center;gap:12px;margin-top:8px}
+    .candy{width:22px;height:22px;border-radius:50%;background:conic-gradient(#ff9bd2,#ffe082,#9ad7ff,#b4f0a7,#ff9bd2);box-shadow:0 0 0 3px #0b1020, 0 3px 0 rgba(0,0,0,.4)}
+
+    /* Chips list */
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:linear-gradient(180deg,#141c34,#0b1223);border:1px solid #1f2937;box-shadow:0 2px 0 #0b1220}
+    .chip small{opacity:.7}
+
+    /* Layout */
+    .grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:24px}
+    @media(min-width:920px){.grid{grid-template-columns: 420px 1fr}}
+
+    /* Roulette */
+    .panel{background:linear-gradient(180deg,#0b1223,#0a0f1f);border:1px solid #1f2937;border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+    .wheel-wrap{display:grid;place-items:center;position:relative;padding:10px}
+    .wheel{width:340px;height:340px;border-radius:50%;border:14px solid #0a0f1e;box-shadow:inset 0 0 0 6px #0f172a, 0 10px 24px rgba(0,0,0,.45);background:
+      conic-gradient(
+        #fb7185 0 15deg,
+        #60a5fa 15deg 30deg,
+        #34d399 30deg 45deg,
+        #fbbf24 45deg 60deg,
+        #a78bfa 60deg 75deg,
+        #f472b6 75deg 90deg,
+        #fb7185 90deg 105deg,
+        #60a5fa 105deg 120deg,
+        #34d399 120deg 135deg,
+        #fbbf24 135deg 150deg,
+        #a78bfa 150deg 165deg,
+        #f472b6 165deg 180deg,
+        #fb7185 180deg 195deg,
+        #60a5fa 195deg 210deg,
+        #34d399 210deg 225deg,
+        #fbbf24 225deg 240deg,
+        #a78bfa 240deg 255deg,
+        #f472b6 255deg 270deg,
+        #fb7185 270deg 285deg,
+        #60a5fa 285deg 300deg,
+        #34d399 300deg 315deg,
+        #fbbf24 315deg 330deg,
+        #a78bfa 330deg 345deg,
+        #f472b6 345deg 360deg
+      );
+      display:grid;place-items:center;
+      transition: transform 6.9s cubic-bezier(.1,.9,0,1);
+    }
+    .wheel-label{font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:#0b1220;padding:6px 10px;border-radius:10px;border:1px solid #1f2937;box-shadow:0 2px 0 #0a0f1e}
+    .pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:26px solid var(--accent);filter:drop-shadow(0 4px 2px rgba(0,0,0,.5))}
+    .controls{display:flex;gap:10px;justify-content:center;margin-top:16px}
+    button{cursor:pointer;border:none;border-radius:12px;padding:10px 14px;font-weight:600;color:#0b1220;background:var(--accent-3);box-shadow:0 6px 0 #c48d0f;transition:.2s}
+    button:hover{transform:translateY(-1px)}
+    button:active{transform:translateY(1px);box-shadow:0 2px 0 #c48d0f}
+    .ghost{background:#1f2937;color:var(--text);box-shadow:0 6px 0 #0b1220;border:1px solid #2a3342}
+
+    /* Results */
+    .results{display:none}
+    .cards{display:grid;grid-template-columns:1fr;gap:18px}
+    @media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+    .card{background:linear-gradient(180deg,#0b1220,#0a1020);border:1px solid #1f2937;border-radius:16px;padding:16px 16px 12px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 8px;font-size:18px}
+    .role{display:grid;grid-template-columns:190px 1fr;gap:8px;padding:8px;border-bottom:1px dashed #243041;align-items:center}
+    .role:last-child{border-bottom:none}
+    .role b{color:var(--accent-2)}
+    .role .names{line-height:1.3}
+    .role .emoji{font-size:18px;opacity:.9;margin-right:6px}
+
+    /* Utilities */
+    .muted{color:var(--muted)}
+    .tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#111827;border:1px solid #1f2937;color:#9ca3af;font-size:12px}
+
+    /* Confetti */
+    .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+    .confetti i{position:absolute;width:8px;height:14px;opacity:0;animation:fall linear forwards}
+    @keyframes fall{0%{transform:translateY(-20vh) rotate(0);opacity:0} 10%{opacity:1} 100%{transform:translateY(110vh) rotate(540deg);opacity:0}}
+
+    /* Print */
+    @media print{
+      header,.controls,.wheel-wrap,.banner{display:none}
+      body{background:#fff;color:#000}
+      .panel,.card{box-shadow:none;border-color:#ddd}
+      .role{border-bottom:1px dashed #ccc}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Feria de la Lectura – Selección de Roles <span class="tag">Hansel y Gretel</span></h1>
+      <div class="subtitle">Docente: 2 grupos. Arriba verás a todos los estudiantes; luego, ¡gira la ruleta (más lenta) para revelar los roles!</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="lista">
+      <h2 id="lista" style="margin:18px 0 6px;font-size:20px">Lista de estudiantes <span id="count" class="tag"></span></h2>
+      <div id="chips" class="chips" aria-live="polite"></div>
+    </section>
+
+    <section class="grid" style="margin-top:26px">
+      <!-- Roulette Panel -->
+      <div class="panel">
+        <h2 style="margin:0 0 6px;font-size:20px">Ruleta animada</h2>
+        <p class="muted" style="margin-top:0">Animación decorativa para dar emoción antes de mostrar los resultados. Esta versión gira un poco más.</p>
+        <div class="wheel-wrap">
+          <div class="pointer" aria-hidden="true"></div>
+          <div id="wheel" class="wheel" role="img" aria-label="Ruleta giratoria decorativa">
+            <div class="wheel-label">¡Suerte!</div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="spinBtn" type="button">Girar ruleta</button>
+          <button id="showBtn" class="ghost" type="button" title="Saltar animación">Revelar ahora</button>
+          <button id="printBtn" class="ghost" type="button" title="Imprimir resultados">Imprimir</button>
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="panel">
+        <h2 style="margin:0 0 6px;font-size:20px">Resultados</h2>
+        <p id="hint" class="muted" style="margin-top:0">Presiona <b>Girar ruleta</b> para mostrar las selecciones.</p>
+        <div id="results" class="results">
+          <div class="cards">
+            <article class="card" aria-labelledby="g1">
+              <h3 id="g1">Grupo 1</h3>
+              <div id="grupo1"></div>
+            </article>
+            <article class="card" aria-labelledby="g2">
+              <h3 id="g2">Grupo 2</h3>
+              <div id="grupo2"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script>
+    // ===== DATA =====
+    const estudiantes = [
+      {n:"ALVAREZ RIVERA KELVIN ISAIAS"},
+      {n:"ASANZA CAMPOVERDE MATEO NICOLAS"},
+      {n:"BAQUERIZO CORREA LUCIANA"},
+      {n:"BARAJA MUÑOZ RENZO ANTONIO"},
+      {n:"BURNEO PEREZ ANALIA ISABELLA"},
+      {n:"CAMPOVERDE SUAREZ ELIVAR FERNANDO"},
+      {n:"CANGO CARRION LIAM JOSUE"},
+      {n:"CHERREZ PALACIOS ISAAC NOE"},
+      {n:"CUENCA MOROCHO LUANA XAVIERA"},
+      {n:"ESPINOZA DUVAL PAULA SOFIA"},
+      {n:"JIMENEZ CAMPOVERDE JOSHUA ISAAC"},
+      {n:"LOYOLA ALBAN EDUARDO GABRIEL"},
+      {n:"MAUTONG SILVA ANA SOFIA"},
+      {n:"MORALES ZAMBRANO FABIANA SOFIA"},
+      {n:"PAZMIÑO JAIME MARIA PAULA"},
+      {n:"PAZMIÑO VIERA CARLOS EDUARDO"},
+      {n:"PEREZ ESTACIO SLENSINYER SAID"},
+      {n:"PIÑA GALARZA ISABELLA ARLETH"},
+      {n:"PORRAS CABRERA LAIA MARTINA"},
+      {n:"RESABALA GUAMAN RENATO JUSEPETH"},
+      {n:"SANTOS BENITEZ WILSON FRANCISCO"},
+      {n:"ZAMBRANO SERRANO JOSETTE HELENA"},
+      {n:"ZAMBRANO SERRANO LUCIANA LISSETTE"}
+    ];
+
+    const grupo1 = {
+      "Encargada de la bienvenida": ["ZAMBRANO SERRANO JOSETTE HELENA"],
+      "Expositor": ["BURNEO PEREZ ANALIA ISABELLA"],
+      "Narrador": ["LOYOLA ALBAN EDUARDO GABRIEL"],
+      "Hansel": ["CHERREZ PALACIOS ISAAC NOE"],
+      "Gretel": ["MORALES ZAMBRANO FABIANA SOFIA"],
+      "Padre": ["SANTOS BENITEZ WILSON FRANCISCO"],
+      "Madrastra": ["PORRAS CABRERA LAIA MARTINA"],
+      "Bruja": ["MAUTONG SILVA ANA SOFIA"],
+      "Encargados de juegos": ["RESABALA GUAMAN RENATO JUSEPETH","CUENCA MOROCHO LUANA XAVIERA","CAMPOVERDE SUAREZ ELIVAR FERNANDO"],
+    };
+
+    const grupo2 = {
+      "Encargada de la bienvenida": ["ALVAREZ RIVERA KELVIN ISAIAS"],
+      "Expositor": ["PAZMIÑO JAIME MARIA PAULA"],
+      "Narrador": ["JIMENEZ CAMPOVERDE JOSHUA ISAAC"],
+      "Hansel": ["CANGO CARRION LIAM JOSUE"],
+      "Gretel": ["ZAMBRANO SERRANO LUCIANA LISSETTE"],
+      "Padre": ["BARAJA MUÑOZ RENZO ANTONIO"],
+      "Madrastra": ["ESPINOZA DUVAL PAULA SOFIA"],
+      "Bruja": ["BAQUERIZO CORREA LUCIANA"],
+      "Encargados de juegos": ["PEREZ ESTACIO SLENSINYER SAID","ASANZA CAMPOVERDE MATEO NICOLAS","PIÑA GALARZA ISABELLA ARLETH"],
+    };
+
+    // ===== RENDER STUDENT CHIPS =====
+    const chips = document.getElementById('chips');
+    const count = document.getElementById('count');
+    function renderChips(){
+      chips.innerHTML = '';
+      estudiantes.forEach((s,idx)=>{
+        const el = document.createElement('span');
+        el.className = 'chip';
+        el.innerHTML = `<small>${(idx+1).toString().padStart(2,'0')}</small> ${s.n}`;
+        chips.appendChild(el);
+      });
+      count.textContent = `${estudiantes.length} estudiantes`;
+    }
+
+    // ===== RENDER GROUPS =====
+    const EMOJI = {
+      "Encargada de la bienvenida":"🎀",
+      "Expositor":"🗣️",
+      "Narrador":"📖",
+      "Hansel":"👦",
+      "Gretel":"👧",
+      "Padre":"👨",
+      "Madrastra":"👑",
+      "Bruja":"🧙‍♀️",
+      "Encargados de juegos":"🎲",
+    };
+
+    function roleRow(role, names){
+      const wrap = document.createElement('div');
+      wrap.className = 'role';
+      const b = document.createElement('b');
+      b.innerHTML = `<span class="emoji">${EMOJI[role]||'⭐'}</span>${role}${role==="Encargados de juegos"?` (${names.length})`:''}`;
+      const n = document.createElement('div');
+      n.className = 'names';
+      n.textContent = Array.isArray(names) ? names.join(' · ') : names;
+      wrap.appendChild(b); wrap.appendChild(n);
+      return wrap;
+    }
+    function renderGroup(containerId, data){
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      Object.entries(data).forEach(([rol, lista])=>{
+        container.appendChild(roleRow(rol, lista));
+      });
+    }
+
+    // ===== ROULETTE LOGIC (slower spin) =====
+    const wheel = document.getElementById('wheel');
+    const resultsWrap = document.getElementById('results');
+    const hint = document.getElementById('hint');
+    const spinBtn = document.getElementById('spinBtn');
+    const showBtn = document.getElementById('showBtn');
+    const printBtn = document.getElementById('printBtn');
+
+    let spinning = false;
+    let angle = 0;
+
+    function spin(){
+      if(spinning) return;
+      spinning = true;
+      const turns = 7 + Math.random()*2; // 7–9 vueltas (más lento)
+      const extra = Math.random()*360;   // grados extra
+      angle += turns*360 + extra;
+      wheel.style.transform = `rotate(${angle}deg)`;
+
+      // After animation ends, reveal (align with CSS transition 6.9s)
+      setTimeout(()=>{
+        revealResults();
+        fireConfetti();
+        spinning = false;
+      }, 7200);
+    }
+
+    function revealResults(){
+      resultsWrap.style.display = 'block';
+      hint.style.display = 'none';
+      renderGroup('grupo1', grupo1);
+      renderGroup('grupo2', grupo2);
+      resultsWrap.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // ===== CONFETTI =====
+    const confetti = document.getElementById('confetti');
+    function fireConfetti(){
+      confetti.innerHTML = '';
+      const colors = ['#fb7185','#60a5fa','#34d399','#fbbf24','#a78bfa','#f472b6'];
+      const pieces = 140;
+      for(let i=0;i<pieces;i++){
+        const c = document.createElement('i');
+        const color = colors[i % colors.length];
+        const left = Math.random()*100;
+        const delay = Math.random()*0.8;
+        const dur = 2.8 + Math.random()*1.7;
+        c.style.left = left + 'vw';
+        c.style.background = color;
+        c.style.animationDuration = dur+'s';
+        c.style.animationDelay = delay+'s';
+        c.style.opacity = 0;
+        confetti.appendChild(c);
+      }
+      setTimeout(()=> confetti.innerHTML = '', 6000);
+    }
+
+    // ===== EVENTS =====
+    spinBtn.addEventListener('click', spin);
+    showBtn.addEventListener('click', revealResults);
+    printBtn.addEventListener('click', ()=> window.print());
+
+    // Init
+    renderChips();
+  </script>
+</body>
+</html>
